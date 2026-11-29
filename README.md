@@ -93,7 +93,8 @@ curl -s https://api.calmido.com/developer/v1/lookup \
 The answer is the object under [Output](#output). Errors are `{ "error": "…" }`: `invalid_number`
 (400), `missing_key` or `invalid_key` (401), `body_too_large` (413, body over 1 KiB), `rate_limited` (429, with `Retry-After`). Today's count:
 `GET /developer/v1/partner/usage` with the same header. The full contract is in [openapi.yaml](openapi.yaml);
-examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py),
+Python: `pip install calmido` ([PyPI](https://pypi.org/project/calmido/), [docs](clients/python/README.md)).
+Examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py),
 [Node.js](examples/rest-lookup.mjs), [Go](examples/rest-lookup.go) and [PHP](examples/rest-lookup.php).
 
 ## Input

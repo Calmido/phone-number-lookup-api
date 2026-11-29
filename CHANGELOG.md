@@ -2,6 +2,10 @@
 
 Changes to the Calmido Phone Number Lookup API that you can see from the outside. Newest first.
 
+## 2026-11-29
+
+- Python client on PyPI: `pip install calmido` ([clients/python](clients/python/)).
+
 ## 2026-11-27
 
 - REST endpoint `POST https://api.calmido.com/developer/v1/lookup` with a free key from
