@@ -80,7 +80,7 @@ rewrite it, shorten it or route it through your own domain or a link shortener. 
 version of the same page is fine. This applies with or without a key.
 
 **Business names.** The `business` field carries a name and, for each source, its name, a link to the source
-record and its licence where it has one (`sources[]`). You may show the business name to others only together
+record or, where the source has none, to its catalogue entry, and its licence where it has one (`sources[]`). You may show the business name to others only together
 with that source information as we supply it, and you must follow the licence of that source, for example the
 attribution OpenStreetMap's ODbL asks for. You may not present the name without its source, or as your own data.
 
