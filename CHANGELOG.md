@@ -4,7 +4,7 @@ Changes to the Calmido Phone Number Lookup API that you can see from the outside
 entry is also a [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases), tagged with
 its date, so that *Watch → Custom → Releases* tells you when the API changes.
 
-## Unreleased
+## 2026-11-29
 
 - Every REST error carries a `message` next to its `error` code: a sentence for the developer, which may
   be reworded. A body that is not a JSON object is now `invalid_request` (400) instead of
