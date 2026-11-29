@@ -11,6 +11,26 @@ Luxembourgish (+352) number.
 | **Live** | REST endpoint `POST https://api.calmido.com/developer/v1/lookup` with a free key. Same numbers in, same fields out |
 | **Docs** | [calmido.com/nl-en/developers](https://www.calmido.com/nl-en/developers) for the key and the MCP setup, [the reference](https://www.calmido.com/nl-en/developers/reference) for answers, errors, limits and rules; this repository holds the [OpenAPI spec](openapi.yaml) (copied to [calmido.com/openapi.yaml](https://www.calmido.com/openapi.yaml): change both in the same go), examples, the changelog and the [API terms](terms/api-terms.md) |
 
+## What you get
+
+For call-screening and caller-ID apps, CRMs and telephony tools, and AI assistants that need to answer
+"who is calling?" for a Dutch, Belgian or Luxembourgish number. One number in, one verdict out
+(the call is in the [Quick start](#quick-start), no key needed):
+
+```json
+{
+  "number": { "e164": "+31183554004", "country": "NL" },
+  "verdict": "suspicious",
+  "report_count": 40,
+  "top_category": null,
+  "business": null,
+  "page_url": "https://www.calmido.com/nl-en/directory/31183554004"
+}
+```
+
+Shortened; the [full answer](#output) also has `restricted` and a quotable `summary`. Counts change as
+people report.
+
 ## Quick start
 
 The MCP endpoint speaks [Model Context Protocol](https://modelcontextprotocol.io) over Streamable
@@ -88,12 +108,12 @@ not guessed.
     "country": "NL"
   },
   "verdict": "suspicious",
-  "report_count": 59,
+  "report_count": 40,
   "top_category": null,
   "business": null,
   "restricted": false,
   "page_url": "https://www.calmido.com/nl-en/directory/31183554004",
-  "summary": "This number has been reported 59×. Based on user reports; no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31183554004"
+  "summary": "This number has been reported 40×. Based on user reports about the calls; numbers can be spoofed or reassigned, and no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31183554004"
 }
 ```
 
