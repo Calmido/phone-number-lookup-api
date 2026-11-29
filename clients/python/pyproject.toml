@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "calmido"
+dynamic = ["version"]
+description = "Client for the Calmido phone number lookup API: who is calling from a Dutch, Belgian or Luxembourgish number, and is it reported as spam."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["phone", "caller-id", "spam", "lookup", "netherlands", "belgium", "luxembourg", "benelux"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Telephony",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.calmido.com/nl-en/developers"
+Documentation = "https://www.calmido.com/nl-en/developers/reference"
+Repository = "https://github.com/Calmido/phone-number-lookup-api"
+Changelog = "https://github.com/Calmido/phone-number-lookup-api/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/calmido/__init__.py"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
