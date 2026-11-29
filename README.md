@@ -91,7 +91,7 @@ not guessed.
   },
   "verdict": "suspicious",
   "report_count": 59,
-  "last_reported_on": "2026-09-11",
+  "last_reported_on": 1789169400000,
   "top_category": null,
   "business": null,
   "restricted": false,
@@ -104,7 +104,7 @@ not guessed.
 |---|---|
 | `verdict` | One of the seven values below |
 | `report_count` | Community reports on the number |
-| `last_reported_on` | The day of the newest report (UTC, `YYYY-MM-DD`), or `null` when there are none. Most reports are months old: weigh a verdict by its age as well as by its count |
+| `last_reported_on` | When the newest report was made, in milliseconds since the Unix epoch (UTC), or `null` when there are none; format it yourself. Most reports are months old: weigh a verdict by its age as well as by its count |
 | `top_category` | The most reported category, in the requested language, or `null`: telemarketing, robocall, recruitment, phishing, spoofing, harassment, callback fraud, scam or silent call |
 | `business` | `null`, or `{ "name", "sources": [{ "name", "url", "licence", "licence_url" }] }`: the registered business and where its name comes from |
 | `restricted` | `true` when the identity behind the number was erased on request |

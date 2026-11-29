@@ -26,7 +26,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1);
   }
   const answer = await lookup(number, language);
-  const newest = answer.last_reported_on ? `, newest ${answer.last_reported_on}` : '';
+  const newest = answer.last_reported_on ? `, newest ${new Date(answer.last_reported_on).toISOString().slice(0, 10)}` : '';
   console.log(`${answer.number.international}: ${answer.verdict}, ${answer.report_count} reports${newest}`);
   console.log(answer.summary);
 }

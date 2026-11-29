@@ -4,6 +4,7 @@ Usage: CALMIDO_API_KEY=cal_… python3 rest-lookup.py "+31 183 554 004" [nl|en|f
 """
 
 import json
+from datetime import datetime, timezone
 import os
 import sys
 import urllib.error
@@ -36,6 +37,6 @@ if __name__ == "__main__":
     if len(sys.argv) < 2 or "CALMIDO_API_KEY" not in os.environ:
         sys.exit(__doc__)
     answer = lookup(sys.argv[1], *(sys.argv[2:3] or ["en"]))
-    last = f", newest {answer['last_reported_on']}" if answer.get("last_reported_on") else ""
+    last = f", newest {datetime.fromtimestamp(answer['last_reported_on'] / 1000, timezone.utc):%Y-%m-%d}" if answer.get("last_reported_on") else ""
     print(f"{answer['number']['international']}: {answer['verdict']}, {answer['report_count']} reports{last}")
     print(answer["summary"])

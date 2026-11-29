@@ -64,7 +64,7 @@ paths:
                   country: NL
                 verdict: suspicious
                 report_count: 59
-                last_reported_on: '2026-09-11'
+                last_reported_on: 1789169400000
                 top_category: null
                 business: null
                 restricted: false
@@ -241,12 +241,13 @@ components:
           type: integer
           minimum: 0
         last_reported_on:
-          type: [string, 'null']
-          format: date
+          type: [integer, 'null']
+          format: int64
           description: |
-            The day of the newest community report, in UTC, or `null` when there are none. How old
-            the evidence is: most reports are months old, so weigh a verdict by this date as well as by
-            `report_count`. The reports themselves and their times stay on the page at `page_url`.
+            When the newest community report was made, in milliseconds since the Unix epoch (UTC), or
+            `null` when there are none. Format it on your side. How old the evidence is: most reports
+            are months old, so weigh a verdict by this moment as well as by `report_count`. The reports
+            themselves and their times stay on the page at `page_url`.
         top_category:
           type: [string, 'null']
           description: The most reported category, in the requested language.
