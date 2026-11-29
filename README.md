@@ -36,6 +36,8 @@ claude mcp add --transport http calmido https://www.calmido.com/api/mcp
 { "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }
 ```
 
+For a phone system: [FreePBX / Asterisk (Caller ID Superfecta)](integrations/freepbx-superfecta/) marks reported spam numbers.
+
 Adding Calmido to Claude or ChatGPT without code: [calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
 Listed in the MCP Registry as `com.calmido/phone-number-lookup`.
 
