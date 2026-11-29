@@ -50,6 +50,9 @@ curl -s https://www.calmido.com/api/mcp \
 
 Dependency-free examples in [examples/](examples/): [curl](examples/lookup.sh),
 [Python](examples/lookup.py) (standard library only) and [Node.js](examples/lookup.mjs) (18 or later).
+To click through it instead: import the [Postman collection](examples/calmido.postman_collection.json)
+(MCP lookup without a key, REST lookup and usage with your free key in the `apiKey` variable). Postman and
+Bruno both open it.
 
 In an MCP client:
 

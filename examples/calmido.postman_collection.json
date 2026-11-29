@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Calmido Phone Number Lookup API",
+    "description": "Dutch (+31), Belgian (+32) and Luxembourgish (+352) numbers: community verdict, report count and registered business. The MCP request needs no key; the REST requests need a free key from https://www.calmido.com/nl-en/developers (paste it in the `apiKey` collection variable). One number per lookup; read the rules at https://github.com/Calmido/phone-number-lookup-api#how-the-data-may-be-used.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "REST: look up a number",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{restUrl}}/developer/v1/lookup",
+          "host": [
+            "{{restUrl}}"
+          ],
+          "path": [
+            "developer",
+            "v1",
+            "lookup"
+          ]
+        },
+        "description": "Needs a free key. Optional: country (NL, BE, LU) for a national number; language nl, en or fr.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"number\": \"{{number}}\",\n  \"language\": \"en\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "REST: today's usage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{restUrl}}/developer/v1/partner/usage",
+          "host": [
+            "{{restUrl}}"
+          ],
+          "path": [
+            "developer",
+            "v1",
+            "partner",
+            "usage"
+          ]
+        },
+        "description": "The key's plan and today's count of distinct numbers."
+      }
+    },
+    {
+      "name": "MCP: look up a number (no key)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "url": {
+          "raw": "{{mcpUrl}}",
+          "host": [
+            "{{mcpUrl}}"
+          ],
+          "path": []
+        },
+        "description": "Model Context Protocol over Streamable HTTP, stateless. Open: no account, no key.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"lookup_phone_number\",\n    \"arguments\": { \"number\": \"{{number}}\", \"language\": \"en\" }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "restUrl",
+      "value": "https://api.calmido.com"
+    },
+    {
+      "key": "mcpUrl",
+      "value": "https://www.calmido.com/api/mcp"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "number",
+      "value": "+31 183 554 004"
+    }
+  ]
+}
