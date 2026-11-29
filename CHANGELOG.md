@@ -14,6 +14,10 @@ its date, so that *Watch → Custom → Releases* tells you when the API changes
   is a new field, which per the API terms (art. 9) needs no notice, and it is also in the MCP result.
 - OpenAPI `info.version` 1.1.0.
 
+## 2026-11-29
+
+- Python client on PyPI: `pip install calmido` ([clients/python](clients/python/)).
+
 ## 2026-11-27
 
 - REST endpoint `POST https://api.calmido.com/developer/v1/lookup` with a free key from

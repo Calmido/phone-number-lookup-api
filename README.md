@@ -1,5 +1,10 @@
 # Calmido Phone Number Lookup API
 
+[![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%3Fsearch%3Dcom.calmido&query=%24.servers%5B0%5D.server.version&prefix=v&label=MCP%20Registry&color=10C186)](https://registry.modelcontextprotocol.io/v0/servers?search=com.calmido)
+[![Glama connector](https://glama.ai/mcp/connectors/com.calmido/phone-number-lookup/badges/score.svg)](https://glama.ai/mcp/connectors/com.calmido/phone-number-lookup)
+[![Latest release](https://img.shields.io/github/v/release/Calmido/phone-number-lookup-api?color=10C186)](https://github.com/Calmido/phone-number-lookup-api/releases)
+[![Licence: MIT](https://img.shields.io/github/license/Calmido/phone-number-lookup-api?color=10C186)](LICENSE)
+
 **The phone number lookup API for the Netherlands, Belgium and Luxembourg.** See who is calling and
 whether a number is reported as spam: the community verdict, the number of reports, the most
 reported scam or spam category and the registered business, for any Dutch (+31), Belgian (+32) or
@@ -10,6 +15,26 @@ Luxembourgish (+352) number.
 | **Live** | MCP endpoint `https://www.calmido.com/api/mcp`: open, no account, no key |
 | **Live** | REST endpoint `POST https://api.calmido.com/developer/v1/lookup` with a free key. Same numbers in, same fields out |
 | **Docs** | [calmido.com/nl-en/developers](https://www.calmido.com/nl-en/developers) for the key and the MCP setup, [the reference](https://www.calmido.com/nl-en/developers/reference) for answers, errors, limits and rules; this repository holds the [OpenAPI spec](openapi.yaml) (copied to [calmido.com/openapi.yaml](https://www.calmido.com/openapi.yaml): change both in the same go), examples, the changelog and the [API terms](terms/api-terms.md) |
+
+## What you get
+
+For call-screening and caller-ID apps, CRMs and telephony tools, and AI assistants that need to answer
+"who is calling?" for a Dutch, Belgian or Luxembourgish number. One number in, one verdict out
+(the call is in the [Quick start](#quick-start), no key needed):
+
+```json
+{
+  "number": { "e164": "+31183554004", "country": "NL" },
+  "verdict": "suspicious",
+  "report_count": 40,
+  "top_category": null,
+  "business": null,
+  "page_url": "https://www.calmido.com/nl-en/directory/31183554004"
+}
+```
+
+Shortened; the [full answer](#output) also has `restricted` and a quotable `summary`. Counts change as
+people report.
 
 ## Quick start
 
@@ -24,19 +49,26 @@ curl -s https://www.calmido.com/api/mcp \
 ```
 
 Dependency-free examples in [examples/](examples/): [curl](examples/lookup.sh),
-[Python](examples/lookup.py) (standard library only) and [Node.js](examples/lookup.mjs) (18 or later).
+[Python](examples/lookup.py) (standard library only), [Node.js](examples/lookup.mjs) (18 or later),
+[Go](examples/lookup.go) (standard library only) and [PHP](examples/lookup.php) (8 with curl).
+To click through it instead: import the [Postman collection](examples/calmido.postman_collection.json)
+(MCP lookup without a key, REST lookup and usage with your free key in the `apiKey` variable). Postman and
+Bruno both open it.
 
-In an MCP client:
+### In Claude, ChatGPT or Cursor
 
-```sh
-claude mcp add --transport http calmido https://www.calmido.com/api/mcp
-```
+No account and no key. Then ask "Who called me from +31 20 123 4567?" or "Is 0900 123 4567 a scam?".
 
-```json
-{ "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }
-```
+| | How |
+|---|---|
+| **Claude** (claude.ai, desktop) | Open [Calmido in the Claude directory](https://claude.ai/directory/calmido) and choose Connect. Or add it by hand: Settings, Connectors, Add custom connector, address `https://www.calmido.com/api/mcp`, no sign-in. Set the read-only tool to Always allow, and switch Calmido on in the conversation under + and Connectors |
+| **Claude Code** | `claude mcp add --transport http calmido https://www.calmido.com/api/mcp` |
+| **ChatGPT** | Open [Calmido in the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6aa94399c8dc81919cb0f76e2c0b37e1) and choose Install plugin. In each conversation, pick Calmido through + or type `@Calmido`, or ChatGPT searches the web instead |
+| **Cursor** | Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project): `{ "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }` |
+| **Any other MCP client** | The same address, Streamable HTTP, no authentication; most clients take the `mcpServers` JSON shown for Cursor |
 
-Adding Calmido to Claude or ChatGPT without code: [calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
+The steps for Claude and ChatGPT, with what the connector stores (nothing about you), are on
+[calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
 Listed in the MCP Registry as `com.calmido/phone-number-lookup`.
 
 ### With a key (REST)
@@ -63,8 +95,9 @@ branch on `error`, read `message`, which may be reworded. `invalid_request` (400
 JSON object), `invalid_number` (400), `missing_key` or `invalid_key` (401), `body_too_large` (413, body
 over 1 KiB), `rate_limited` (429, with `Retry-After`). Today's count:
 `GET /developer/v1/partner/usage` with the same header. The full contract is in [openapi.yaml](openapi.yaml);
-examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py) and
-[Node.js](examples/rest-lookup.mjs).
+Python: `pip install calmido` ([PyPI](https://pypi.org/project/calmido/), [docs](clients/python/README.md)).
+Examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py),
+[Node.js](examples/rest-lookup.mjs), [Go](examples/rest-lookup.go) and [PHP](examples/rest-lookup.php).
 
 ## Input
 
@@ -90,13 +123,13 @@ not guessed.
     "country": "NL"
   },
   "verdict": "suspicious",
-  "report_count": 59,
+  "report_count": 40,
   "last_reported_on": 1789169400000,
   "top_category": null,
   "business": null,
   "restricted": false,
   "page_url": "https://www.calmido.com/nl-en/directory/31183554004",
-  "summary": "This number has been reported 59×. Based on user reports; no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31183554004"
+  "summary": "This number has been reported 40×. Based on user reports about the calls; numbers can be spoofed or reassigned, and no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31183554004"
 }
 ```
 
