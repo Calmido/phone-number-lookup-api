@@ -55,17 +55,20 @@ To click through it instead: import the [Postman collection](examples/calmido.po
 (MCP lookup without a key, REST lookup and usage with your free key in the `apiKey` variable). Postman and
 Bruno both open it.
 
-In an MCP client:
+### In Claude, ChatGPT or Cursor
 
-```sh
-claude mcp add --transport http calmido https://www.calmido.com/api/mcp
-```
+No account and no key. Then ask "Who called me from +31 20 123 4567?" or "Is 0900 123 4567 a scam?".
 
-```json
-{ "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }
-```
+| | How |
+|---|---|
+| **Claude** (claude.ai, desktop) | Open [Calmido in the Claude directory](https://claude.ai/directory/calmido) and choose Connect. Or add it by hand: Settings, Connectors, Add custom connector, address `https://www.calmido.com/api/mcp`, no sign-in. Set the read-only tool to Always allow, and switch Calmido on in the conversation under + and Connectors |
+| **Claude Code** | `claude mcp add --transport http calmido https://www.calmido.com/api/mcp` |
+| **ChatGPT** | Open [Calmido in the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6aa94399c8dc81919cb0f76e2c0b37e1) and choose Install plugin. In each conversation, pick Calmido through + or type `@Calmido`, or ChatGPT searches the web instead |
+| **Cursor** | Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project): `{ "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }` |
+| **Any other MCP client** | The same address, Streamable HTTP, no authentication; most clients take the `mcpServers` JSON shown for Cursor |
 
-Adding Calmido to Claude or ChatGPT without code: [calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
+The steps for Claude and ChatGPT, with what the connector stores (nothing about you), are on
+[calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
 Listed in the MCP Registry as `com.calmido/phone-number-lookup`.
 
 ### With a key (REST)
