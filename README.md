@@ -49,7 +49,8 @@ curl -s https://www.calmido.com/api/mcp \
 ```
 
 Dependency-free examples in [examples/](examples/): [curl](examples/lookup.sh),
-[Python](examples/lookup.py) (standard library only) and [Node.js](examples/lookup.mjs) (18 or later).
+[Python](examples/lookup.py) (standard library only), [Node.js](examples/lookup.mjs) (18 or later),
+[Go](examples/lookup.go) (standard library only) and [PHP](examples/lookup.php) (8 with curl).
 To click through it instead: import the [Postman collection](examples/calmido.postman_collection.json)
 (MCP lookup without a key, REST lookup and usage with your free key in the `apiKey` variable). Postman and
 Bruno both open it.
@@ -89,8 +90,8 @@ curl -s https://api.calmido.com/developer/v1/lookup \
 The answer is the object under [Output](#output). Errors are `{ "error": "…" }`: `invalid_number`
 (400), `missing_key` or `invalid_key` (401), `body_too_large` (413, body over 1 KiB), `rate_limited` (429, with `Retry-After`). Today's count:
 `GET /developer/v1/partner/usage` with the same header. The full contract is in [openapi.yaml](openapi.yaml);
-examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py) and
-[Node.js](examples/rest-lookup.mjs).
+examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py),
+[Node.js](examples/rest-lookup.mjs), [Go](examples/rest-lookup.go) and [PHP](examples/rest-lookup.php).
 
 ## Input
 
