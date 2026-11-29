@@ -1,5 +1,10 @@
 # Calmido Phone Number Lookup API
 
+[![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%3Fsearch%3Dcom.calmido&query=%24.servers%5B0%5D.server.version&prefix=v&label=MCP%20Registry&color=10C186)](https://registry.modelcontextprotocol.io/v0/servers?search=com.calmido)
+[![Glama connector](https://glama.ai/mcp/connectors/com.calmido/phone-number-lookup/badges/score.svg)](https://glama.ai/mcp/connectors/com.calmido/phone-number-lookup)
+[![Latest release](https://img.shields.io/github/v/release/Calmido/phone-number-lookup-api?color=10C186)](https://github.com/Calmido/phone-number-lookup-api/releases)
+[![Licence: MIT](https://img.shields.io/github/license/Calmido/phone-number-lookup-api?color=10C186)](LICENSE)
+
 **The phone number lookup API for the Netherlands, Belgium and Luxembourg.** See who is calling and
 whether a number is reported as spam: the community verdict, the number of reports, the most
 reported scam or spam category and the registered business, for any Dutch (+31), Belgian (+32) or
