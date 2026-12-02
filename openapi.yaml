@@ -12,6 +12,7 @@ info:
     number goes in the request body, never in the URL, so it does not end up in access logs.
 
     Use of the data is governed by the API terms (`terms/` in this repository).
+  termsOfService: https://www.calmido.com/nl-en/api-terms
   contact:
     email: support@calmido.com
     url: https://github.com/Calmido/phone-number-lookup-api
