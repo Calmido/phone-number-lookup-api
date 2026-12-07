@@ -4,6 +4,7 @@ Usage: python3 lookup.py "+31 183 554 004" [nl|en|fr]
 """
 
 import json
+from datetime import datetime, timezone
 import sys
 import urllib.request
 
@@ -43,5 +44,6 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     answer = lookup(sys.argv[1], *(sys.argv[2:3] or ["en"]))
-    print(f"{answer['number']['international']}: {answer['verdict']}, {answer['report_count']} reports")
+    last = f", newest {datetime.fromtimestamp(answer['last_reported_on'] / 1000, timezone.utc):%Y-%m-%d}" if answer.get("last_reported_on") else ""
+    print(f"{answer['number']['international']}: {answer['verdict']}, {answer['report_count']} reports{last}")
     print(answer["summary"])

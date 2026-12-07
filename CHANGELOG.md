@@ -1,6 +1,29 @@
 # Changelog
 
-Changes to the Calmido Phone Number Lookup API that you can see from the outside. Newest first.
+Changes to the Calmido Phone Number Lookup API that you can see from the outside. Newest first. Each dated
+entry is also a [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases), tagged with
+its date, so that *Watch → Custom → Releases* tells you when the API changes.
+
+## 2026-11-29
+
+- Every REST error carries a `message` next to its `error` code: a sentence for the developer, which may
+  be reworded. A body that is not a JSON object is now `invalid_request` (400) instead of
+  `invalid_number`. A 429 says whether the per-minute limit or the daily cap refused.
+- The answer carries `last_reported_on`: when the newest community report was made, in milliseconds since
+  the Unix epoch (UTC), or `null`. This
+  is a new field, which per the API terms (art. 9) needs no notice, and it is also in the MCP result.
+- OpenAPI `info.version` 1.1.0.
+
+## 2026-11-29
+
+- Python client on PyPI: `pip install calmido` ([clients/python](clients/python/)).
+
+## 2026-11-27
+
+- REST endpoint `POST https://api.calmido.com/developer/v1/lookup` with a free key from
+  [calmido.com/nl-en/developers](https://www.calmido.com/nl-en/developers), and
+  `GET /developer/v1/partner/usage`. Contract in [openapi.yaml](openapi.yaml); examples in
+  [examples/](examples/).
 
 ## 2026-11-25
 
@@ -9,7 +32,7 @@ Changes to the Calmido Phone Number Lookup API that you can see from the outside
 ## 2026-10-16
 
 - `page_url` follows the requested `language` where the number's market has a page in it (`nl-en`,
-  `be-fr`, …); otherwise the market's main language. *Rolling out with the next website release.*
+  `be-fr`, …); otherwise the market's main language.
 - Listed in the Claude connectors directory.
 
 ## 2026-10-15

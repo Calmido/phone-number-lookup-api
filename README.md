@@ -1,5 +1,10 @@
 # Calmido Phone Number Lookup API
 
+[![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0%2Fservers%3Fsearch%3Dcom.calmido&query=%24.servers%5B0%5D.server.version&prefix=v&label=MCP%20Registry&color=10C186)](https://registry.modelcontextprotocol.io/v0/servers?search=com.calmido)
+[![Glama connector](https://glama.ai/mcp/connectors/com.calmido/phone-number-lookup/badges/score.svg)](https://glama.ai/mcp/connectors/com.calmido/phone-number-lookup)
+[![Latest release](https://img.shields.io/github/v/release/Calmido/phone-number-lookup-api?color=10C186)](https://github.com/Calmido/phone-number-lookup-api/releases)
+[![Licence: MIT](https://img.shields.io/github/license/Calmido/phone-number-lookup-api?color=10C186)](LICENSE)
+
 **The phone number lookup API for the Netherlands, Belgium and Luxembourg.** See who is calling and
 whether a number is reported as spam: the community verdict, the number of reports, the most
 reported scam or spam category and the registered business, for any Dutch (+31), Belgian (+32) or
@@ -8,8 +13,28 @@ Luxembourgish (+352) number.
 | | |
 |---|---|
 | **Live** | MCP endpoint `https://www.calmido.com/api/mcp`: open, no account, no key |
-| **In development** | REST endpoint `GET /api/v1/numbers/{number}` with a free key. Same numbers in, same fields out |
-| **Docs** | [calmido.com/nl-en/developers](https://www.calmido.com/nl-en/developers) is the reference; this repository holds examples, the changelog and, from the REST launch on, the OpenAPI spec and the [API terms](terms/api-terms.md) |
+| **Live** | REST endpoint `POST https://api.calmido.com/developer/v1/lookup` with a free key. Same numbers in, same fields out |
+| **Docs** | [calmido.com/nl-en/developers](https://www.calmido.com/nl-en/developers) for the key and the MCP setup, [the reference](https://www.calmido.com/nl-en/developers/reference) for answers, errors, limits and rules; this repository holds the [OpenAPI spec](openapi.yaml) (copied to [calmido.com/openapi.yaml](https://www.calmido.com/openapi.yaml): change both in the same go), examples, the changelog and the [API terms](terms/api-terms.md) |
+
+## What you get
+
+For call-screening and caller-ID apps, CRMs and telephony tools, and AI assistants that need to answer
+"who is calling?" for a Dutch, Belgian or Luxembourgish number. One number in, one verdict out
+(the call is in the [Quick start](#quick-start), no key needed):
+
+```json
+{
+  "number": { "e164": "+31183554004", "country": "NL" },
+  "verdict": "suspicious",
+  "report_count": 40,
+  "top_category": null,
+  "business": null,
+  "page_url": "https://www.calmido.com/nl-en/directory/31183554004"
+}
+```
+
+Shortened; the [full answer](#output) also has `restricted` and a quotable `summary`. Counts change as
+people report.
 
 ## Quick start
 
@@ -24,27 +49,62 @@ curl -s https://www.calmido.com/api/mcp \
 ```
 
 Dependency-free examples in [examples/](examples/): [curl](examples/lookup.sh),
-[Python](examples/lookup.py) (standard library only) and [Node.js](examples/lookup.mjs) (18 or later).
+[Python](examples/lookup.py) (standard library only), [Node.js](examples/lookup.mjs) (18 or later),
+[Go](examples/lookup.go) (standard library only) and [PHP](examples/lookup.php) (8 with curl).
+To click through it instead: import the [Postman collection](examples/calmido.postman_collection.json)
+(MCP lookup without a key, REST lookup and usage with your free key in the `apiKey` variable). Postman and
+Bruno both open it.
 
-In an MCP client:
+### In Claude, ChatGPT or Cursor
+
+No account and no key. Then ask "Who called me from +31 20 123 4567?" or "Is 0900 123 4567 a scam?".
+
+| | How |
+|---|---|
+| **Claude** (claude.ai, desktop) | Open [Calmido in the Claude directory](https://claude.ai/directory/calmido) and choose Connect. Or add it by hand: Settings, Connectors, Add custom connector, address `https://www.calmido.com/api/mcp`, no sign-in. Set the read-only tool to Always allow, and switch Calmido on in the conversation under + and Connectors |
+| **Claude Code** | `claude mcp add --transport http calmido https://www.calmido.com/api/mcp` |
+| **ChatGPT** | Open [Calmido in the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6aa94399c8dc81919cb0f76e2c0b37e1) and choose Install plugin. In each conversation, pick Calmido through + or type `@Calmido`, or ChatGPT searches the web instead |
+| **Cursor** | Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project): `{ "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }` |
+| **Any other MCP client** | The same address, Streamable HTTP, no authentication; most clients take the `mcpServers` JSON shown for Cursor |
+
+The steps for Claude and ChatGPT, with what the connector stores (nothing about you), are on
+[calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
+Listed in the MCP Registry as `com.calmido/phone-number-lookup`.
+
+### With a key (REST)
+
+Get a free key at [calmido.com/nl-en/developers](https://www.calmido.com/nl-en/developers). A key
+belongs to a Calmido account: say what you are building, confirm your e-mail address with the code we
+send you, declare that you build from the European Economic Area, and accept the API terms. There is
+one key per mailbox (`+tags` and Gmail dots count as the same mailbox), and at most 3 per company
+domain. The key is shown once; keep it on your server. On
+[the account page](https://www.calmido.com/nl-en/developers/account) you see the key by its prefix and
+today's count, and you replace or delete it. The number goes in the body, never in the URL, so it does
+not end up in access logs. Call the endpoint from your server: the key must stay secret, and browsers
+on other sites get no CORS headers.
 
 ```sh
-claude mcp add --transport http calmido https://www.calmido.com/api/mcp
+curl -s https://api.calmido.com/developer/v1/lookup \
+  -H "x-api-key: $CALMIDO_API_KEY" \
+  -H 'content-type: application/json' \
+  -d '{"number":"+31 183 554 004","language":"en"}'
 ```
 
-```json
-{ "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }
-```
-
-Adding Calmido to Claude or ChatGPT without code: [calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
-Listed in the MCP Registry as `com.calmido/phone-number-lookup`.
+The answer is the object under [Output](#output). Errors are `{ "error": "…", "message": "…" }`:
+branch on `error`, read `message`, which may be reworded. `invalid_request` (400, the body is not a
+JSON object), `invalid_number` (400), `missing_key` or `invalid_key` (401), `body_too_large` (413, body
+over 1 KiB), `rate_limited` (429, with `Retry-After`). Today's count:
+`GET /developer/v1/partner/usage` with the same header. The full contract is in [openapi.yaml](openapi.yaml);
+Python: `pip install calmido` ([PyPI](https://pypi.org/project/calmido/), [docs](clients/python/README.md)).
+Examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py),
+[Node.js](examples/rest-lookup.mjs), [Go](examples/rest-lookup.go) and [PHP](examples/rest-lookup.php).
 
 ## Input
 
 | Argument | Required | |
 |---|---|---|
 | `number` | yes | International (`+31 20 123 4567`, `0031…`, `31201234567`) or national (`020 123 4567`). Spaces, dashes and brackets are ignored |
-| `country` | no | ISO 3166-1 alpha-2 (`NL`, `BE`, `LU`) for a national number. Without it, NL, then BE, then LU are tried |
+| `country` | no | ISO 3166-1 alpha-2 (`NL`, `BE`, `LU`, either case) for a national number. Tried first; without it, or if the number is not valid there, NL, then BE, then LU are tried |
 | `language` | no | `nl`, `en` or `fr`: the language of `summary` and of the page at `page_url`. Default `en` |
 
 The number must be valid and dialable. An unallocated range is refused with an error that says so,
@@ -52,7 +112,7 @@ not guessed.
 
 ## Output
 
-`structuredContent` of the tool result:
+`structuredContent` of the MCP tool result, and the body of a REST answer:
 
 ```json
 {
@@ -63,12 +123,13 @@ not guessed.
     "country": "NL"
   },
   "verdict": "suspicious",
-  "report_count": 59,
+  "report_count": 40,
+  "last_reported_on": 1789169400000,
   "top_category": null,
   "business": null,
   "restricted": false,
-  "page_url": "https://www.calmido.com/nl-nl/directory/31183554004",
-  "summary": "This number has been reported 59×. Based on user reports; no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-nl/directory/31183554004"
+  "page_url": "https://www.calmido.com/nl-en/directory/31183554004",
+  "summary": "This number has been reported 40×. Based on user reports about the calls; numbers can be spoofed or reassigned, and no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31183554004"
 }
 ```
 
@@ -76,6 +137,7 @@ not guessed.
 |---|---|
 | `verdict` | One of the seven values below |
 | `report_count` | Community reports on the number |
+| `last_reported_on` | When the newest report was made, in milliseconds since the Unix epoch (UTC), or `null` when there are none; format it yourself. Most reports are months old: weigh a verdict by its age as well as by its count |
 | `top_category` | The most reported category, in the requested language, or `null`: telemarketing, robocall, recruitment, phishing, spoofing, harassment, callback fraud, scam or silent call |
 | `business` | `null`, or `{ "name", "sources": [{ "name", "url", "licence", "licence_url" }] }`: the registered business and where its name comes from |
 | `restricted` | `true` when the identity behind the number was erased on request |
@@ -114,16 +176,40 @@ These rules hold for every way in, and are part of the [API terms](terms/api-ter
 
 ## Limits
 
-Anonymous use is throttled per address: a burst of at least 30 lookups, then 60 per minute. The
-limit is counted per server, and there is more than one. Higher limits come with the free key and the
-paid plans; until then, write to [support@calmido.com](mailto:support@calmido.com) with what you are
-building.
+| | Limit |
+|---|---|
+| **MCP, no key** | Per address: a burst of at least 30 lookups, then 60 per minute. Counted per server, and there is more than one |
+| **Free key** | 100 distinct numbers per day, 60 requests per minute. Asking for a number already looked up today does not count again and never fails on the daily cap |
+
+The day ends at midnight UTC. Each keyed answer carries `X-RateLimit-Limit`,
+`X-RateLimit-Remaining` (distinct numbers left today) and `X-RateLimit-Reset` (Unix seconds: midnight,
+or the end of the minute when the per-minute limit refused the request). Need
+more? Write to [support@calmido.com](mailto:support@calmido.com) with what you are building.
+
+## Versions and changes
+
+The REST path carries the major version (`/developer/v1/`). Within v1, as article 9 of the
+[API terms](terms/api-terms.md) says:
+
+- **New fields** and better coverage roll out without notice. Ignore fields you do not know.
+- **Breaking changes** are announced in the [changelog](CHANGELOG.md) and by e-mail to key holders
+  before they apply. Without a key, follow them here: each dated changelog entry is a
+  [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases) with the same date as its
+  tag, so *Watch → Custom → Releases* mails you when the API changes.
+- **Live status:** [status.calmido.com](https://status.calmido.com). There is no availability guarantee.
 
 ## Data and privacy
 
-- **What we store about you:** nothing. The looked-up number is not stored and no lookup record is
-  written. Your address is held in memory for rate limiting only. A lookup through the API never
-  moves a number up the directory's lists.
+- **What we store about you:** without a key, nothing. With a key: the Calmido account it belongs to,
+  your e-mail address, what you are building, your site if you gave one, your EEA declaration, which
+  terms you accepted and when, your plan, and a hash of the key with its first characters (never the
+  key itself). After you replace a key, the old key's hash is kept until the old key stops working.
+  Your daily counts (how many distinct numbers, never which) are kept for 12 months. A free key
+  unused for 12 months is deleted, and we write to you 30 days before. A key revoked for misuse keeps
+  its address from getting a new key for 24 months.
+- **What we store about the numbers you look up:** nothing. No lookup record is written. To count
+  distinct numbers per day, we keep an unreadable fingerprint of each in memory until midnight; only
+  the count can be read back. A lookup through the API never moves a number up the directory's lists.
 - **Where the data comes from:** community reports, as counts and categories, never as free text.
   Business names come from public sources such as Overture Maps, OpenStreetMap and the Belgian KBO
   register, and from businesses that claimed their number. Each answer names the source and licence
