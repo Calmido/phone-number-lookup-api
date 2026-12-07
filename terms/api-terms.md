@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 1.0 |
-| **In force** | 25 November 2026 |
+| **Version** | 1.1 |
+| **In force** | 14 December 2026 |
 
 ## 1. Who we are
 
