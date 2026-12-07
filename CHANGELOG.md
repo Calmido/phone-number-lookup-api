@@ -4,10 +4,9 @@ Changes to the Calmido Phone Number Lookup API that you can see from the outside
 entry is also a [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases), tagged with
 its date, so that *Watch → Custom → Releases* tells you when the API changes.
 
-## Unreleased
+## 2026-12-07
 
-- [API terms](terms/api-terms.md) version 1.1, in force on 14 December 2026; key holders hear of it by
-  e-mail first (art. 14). Art. 7.1 adds that everyone with access to the systems that see a looked-up number
+- [API terms](terms/api-terms.md) version 1.1, in force on 14 December 2026. Art. 7.1 adds that everyone with access to the systems that see a looked-up number
   has signed a confidentiality undertaking, and that you may check us once a year, and after a breach, by a
   written questionnaire. Version 1.0 stays in [terms/api-terms-1.0.md](terms/api-terms-1.0.md).
 
