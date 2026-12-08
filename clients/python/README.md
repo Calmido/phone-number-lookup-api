@@ -1,7 +1,7 @@
 # calmido
 
-Python client for the [Calmido phone number lookup API](https://www.calmido.com/nl-en/developers): who is
-calling from a Dutch (+31), Belgian (+32) or Luxembourgish (+352) number, and is it reported as spam.
+Python client for the [Calmido phone number lookup API](https://www.calmido.com/nl-en/developers): know who is
+really calling from a Dutch (+31), Belgian (+32) or Luxembourgish (+352) number: the verdict from user reports and the registered business.
 Standard library only, Python 3.9 or later.
 
 ```sh
