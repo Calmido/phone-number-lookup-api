@@ -5,10 +5,9 @@
 [![Latest release](https://img.shields.io/github/v/release/Calmido/phone-number-lookup-api?color=10C186)](https://github.com/Calmido/phone-number-lookup-api/releases)
 [![Licence: MIT](https://img.shields.io/github/license/Calmido/phone-number-lookup-api?color=10C186)](LICENSE)
 
-**The phone number lookup API for the Netherlands, Belgium and Luxembourg.** See who is calling and
-whether a number is reported as spam: the community verdict, the number of reports, the most
-reported scam or spam category and the registered business, for any Dutch (+31), Belgian (+32) or
-Luxembourgish (+352) number.
+**Know who is really calling before you answer.** For any Dutch (+31), Belgian (+32) or
+Luxembourgish (+352) number, the API returns the verdict from user reports, the number of reports,
+the most reported category and the registered business.
 
 | | |
 |---|---|
@@ -136,7 +135,7 @@ not guessed.
 | Field | |
 |---|---|
 | `verdict` | One of the seven values below |
-| `report_count` | Community reports on the number |
+| `report_count` | Reports from users on the number |
 | `last_reported_on` | When the newest report was made, in milliseconds since the Unix epoch (UTC), or `null` when there are none; format it yourself. Most reports are months old: weigh a verdict by its age as well as by its count |
 | `top_category` | The most reported category, in the requested language, or `null`: telemarketing, robocall, recruitment, phishing, spoofing, harassment, callback fraud, scam or silent call |
 | `business` | `null`, or `{ "name", "sources": [{ "name", "url", "licence", "licence_url" }] }`: the registered business and where its name comes from |
@@ -161,18 +160,9 @@ Numbers are spoofed and reassigned.
 
 ## How the data may be used
 
-These rules hold for every way in, and are part of the [API terms](terms/api-terms.md).
-
-- **One number per lookup.** There is no bulk endpoint and no download of the directory.
-- **Look up the numbers your users ask about or are called by.** Walking through number ranges is
-  extraction, whatever the volume.
-- **Wherever you show a verdict, name Calmido and link to `page_url`.** The page holds the evidence
-  and the way to dispute it.
-- **Keep an answer for at most 24 hours, and do not build a history from our answers.** A corrected or
-  erased number must disappear from your product within a day.
-- **Do not profile people** or screen anyone for credit, housing, employment or insurance, and do not
-  resell the data.
-- **No plan buys a different verdict**, a removed report or a hidden page.
+The rules hold for every way in, and are part of the [API terms](terms/api-terms.md). They are on
+[calmido.com/nl-en/developers/reference](https://www.calmido.com/nl-en/developers/reference#rules):
+one number per lookup, no bulk, keep an answer for at most 24 hours, and more.
 
 ## Limits
 
@@ -210,7 +200,7 @@ The REST path carries the major version (`/developer/v1/`). Within v1, as articl
 - **What we store about the numbers you look up:** nothing. No lookup record is written. To count
   distinct numbers per day, we keep an unreadable fingerprint of each in memory until midnight; only
   the count can be read back. A lookup through the API never moves a number up the directory's lists.
-- **Where the data comes from:** community reports, as counts and categories, never as free text.
+- **Where the data comes from:** reports from users, as counts and categories, never as free text.
   Business names come from public sources such as Overture Maps, OpenStreetMap and the Belgian KBO
   register, and from businesses that claimed their number. Each answer names the source and licence
   of the business name.
@@ -229,7 +219,7 @@ publication. Use the number's page instead:
 ## Licence
 
 The examples and documentation in this repository are MIT-licensed. The data the API returns is not:
-its use is governed by the rules above and by the [API terms](terms/api-terms.md).
+its use is governed by the rules of use and by the [API terms](terms/api-terms.md).
 
 ---
 

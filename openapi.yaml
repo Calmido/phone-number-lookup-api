@@ -4,7 +4,7 @@ info:
   version: 1.1.0
   summary: Who is behind a phone number in the Netherlands, Belgium or Luxembourg.
   description: |
-    The REST door to the same lookup the MCP endpoint answers: the community verdict, the number of
+    The REST door to the same lookup the MCP endpoint answers: the verdict from user reports, the number of
     reports, the most reported category and the registered business, for one Dutch (+31), Belgian
     (+32) or Luxembourgish (+352) number per request.
 
@@ -245,7 +245,7 @@ components:
           type: [integer, 'null']
           format: int64
           description: |
-            When the newest community report was made, in milliseconds since the Unix epoch (UTC), or
+            When the newest user report was made, in milliseconds since the Unix epoch (UTC), or
             `null` when there are none. Format it on your side. How old the evidence is: most reports
             are months old, so weigh a verdict by this moment as well as by `report_count`. The reports
             themselves and their times stay on the page at `page_url`.
