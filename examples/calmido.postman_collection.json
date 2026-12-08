@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Calmido Phone Number Lookup API",
-    "description": "Dutch (+31), Belgian (+32) and Luxembourgish (+352) numbers: community verdict, report count and registered business. The MCP request needs no key; the REST requests need a free key from https://www.calmido.com/nl-en/developers (paste it in the `apiKey` collection variable). One number per lookup; read the rules at https://github.com/Calmido/phone-number-lookup-api#how-the-data-may-be-used.",
+    "description": "Dutch (+31), Belgian (+32) and Luxembourgish (+352) numbers: verdict from user reports, report count and registered business. The MCP request needs no key; the REST requests need a free key from https://www.calmido.com/nl-en/developers (paste it in the `apiKey` collection variable). One number per lookup; read the rules at https://github.com/Calmido/phone-number-lookup-api#how-the-data-may-be-used.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
