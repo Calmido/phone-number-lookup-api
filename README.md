@@ -11,7 +11,7 @@ the most reported category and the registered business.
 
 | | |
 |---|---|
-| **Live** | MCP endpoint `https://www.calmido.com/api/mcp`: open, no account, no key |
+| **Live** | MCP endpoint `https://www.calmido.com/api/mcp`: open, no account, no key: 50 distinct numbers a day |
 | **Live** | REST endpoint `POST https://api.calmido.com/developer/v1/lookup` with a free key. Same numbers in, same fields out |
 | **Docs** | [calmido.com/nl-en/developers](https://www.calmido.com/nl-en/developers) for the key and the MCP setup, [the reference](https://www.calmido.com/nl-en/developers/reference) for answers, errors, limits and rules; this repository holds the [OpenAPI spec](openapi.yaml) (copied to [calmido.com/openapi.yaml](https://www.calmido.com/openapi.yaml): change both in the same go), examples, the changelog and the [API terms](terms/api-terms.md) |
 
@@ -135,7 +135,7 @@ not guessed.
 | Field | |
 |---|---|
 | `verdict` | One of the seven values below |
-| `report_count` | Reports from users on the number |
+| `report_count` | Reports on the number |
 | `last_reported_on` | When the newest report was made, in milliseconds since the Unix epoch (UTC), or `null` when there are none; format it yourself. Most reports are months old: weigh a verdict by its age as well as by its count |
 | `top_category` | The most reported category, in the requested language, or `null`: telemarketing, robocall, recruitment, phishing, spoofing, harassment, callback fraud, scam or silent call |
 | `business` | `null`, or `{ "name", "sources": [{ "name", "url", "licence", "licence_url" }] }`: the registered business and where its name comes from |
@@ -168,7 +168,7 @@ one number per lookup, no bulk, keep an answer for at most 24 hours, and more.
 
 | | Limit |
 |---|---|
-| **MCP, no key** | Per address: a burst of at least 30 lookups, then 60 per minute. Counted per server, and there is more than one |
+| **MCP, no key** | 50 distinct numbers a day per caller; a number already looked up that day does not count again. The day ends at midnight in Amsterdam, and a free key lifts the cap. Per address also: a burst of at least 30 lookups, then 60 per minute, counted per server, and there is more than one |
 | **Free key** | 100 distinct numbers per day, 60 requests per minute. Asking for a number already looked up today does not count again and never fails on the daily cap |
 
 The day ends at midnight UTC. Each keyed answer carries `X-RateLimit-Limit`,
@@ -200,7 +200,7 @@ The REST path carries the major version (`/developer/v1/`). Within v1, as articl
 - **What we store about the numbers you look up:** nothing. No lookup record is written. To count
   distinct numbers per day, we keep an unreadable fingerprint of each in memory until midnight; only
   the count can be read back. A lookup through the API never moves a number up the directory's lists.
-- **Where the data comes from:** reports from users, as counts and categories, never as free text.
+- **Where the data comes from:** reports from people (Calmido users and public reporting sites), as counts and categories, never as free text.
   Business names come from public sources such as Overture Maps, OpenStreetMap and the Belgian KBO
   register, and from businesses that claimed their number. Each answer names the source and licence
   of the business name.
