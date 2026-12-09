@@ -134,7 +134,7 @@ not guessed.
 
 | Field | |
 |---|---|
-| `verdict` | One of the seven values below |
+| `verdict` | One of the eight values below |
 | `report_count` | Reports on the number |
 | `last_reported_on` | When the newest report was made, in milliseconds since the Unix epoch (UTC), or `null` when there are none; format it yourself. Most reports are months old: weigh a verdict by its age as well as by its count |
 | `top_category` | The most reported category, in the requested language, or `null`: telemarketing, robocall, recruitment, phishing, spoofing, harassment, callback fraud, scam or silent call |
@@ -146,14 +146,16 @@ not guessed.
 ### Verdicts
 
 A verdict describes the calls people reported from a number, not the person or business holding it.
-Numbers are spoofed and reassigned.
+Numbers are spoofed and reassigned. The one verdict not read from the reports is `spoofed`, which we set
+ourselves. Treat a value you do not know as `neutral`.
 
 | `verdict` | Meaning |
 |---|---|
 | `suspicious` | The reports place the number in an elevated or high threat band |
 | `safe` | Reported, and even the cautious end of the estimate stays below the warning line |
 | `neutral` | Reported, but not enough to say either way |
-| `business` | No reports, and the number belongs to a registered business |
+| `business` | No reports, and the number belongs to a registered business. Also for a business Calmido does not rate, such as our own test-call number: its reports are kept, but the answer counts none |
+| `spoofed` | The number is the business's own, and scammers often show it while pretending to be that business (a bank, for example). Set by Calmido, not read from the reports: those are about the scammers. The Calmido apps show it as **Attention**. Tell the user to call back on a number they look up themselves |
 | `empty` | No reports and no business. **This does not mean the number is safe** |
 | `restricted` | The identity was erased on request. Reports still count; no business name is returned |
 | `unavailable` | The directory could not be read just now. Ask again later; this never means "no reports" |

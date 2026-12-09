@@ -13,6 +13,13 @@ its date, so that *Watch → Custom → Releases* tells you when the API changes
   and a number with only those has `null`. Fixed in api-service 3.8.19.
 - For a number with reports but no verdict, `summary` says so ("This number was reported 218 times, without a
   verdict on the call yet.") instead of "218 people reported this number".
+- `verdict` has an eighth value, `spoofed`: the number is a business's own, and scammers often show it while
+  pretending to be that business (a bank, for example). Calmido sets it; it is not read from the reports,
+  which are about the scammers. The API has returned it since 1 December 2026; the spec and README now
+  name it. Treat a verdict you do not know as `neutral`.
+- A business that Calmido does not rate, such as our own test-call number, answers `business` with
+  `report_count` 0: its reports are kept but not counted. Since api-service v3.8.18 (7 December 2026).
+- OpenAPI `info.version` 1.2.0.
 
 ## 2026-12-07
 

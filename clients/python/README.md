@@ -30,7 +30,7 @@ print(answer.page_url)                      # link this wherever you show the ve
 `lookup(number, country=None, language="en")` takes international (`+31 20 123 4567`, `0031…`,
 `31201234567`) or national (`020 123 4567`, with `country="BE"` for a Belgian one) numbers.
 `usage()` gives the key's plan and today's count. `verdict` is one of `suspicious`, `safe`, `neutral`,
-`business`, `empty`, `restricted` or `unavailable`: `empty` does not mean a number is safe, and
+`business`, `spoofed`, `empty`, `restricted` or `unavailable`: `empty` does not mean a number is safe, and
 `unavailable` never means "no reports". The full contract is the
 [OpenAPI spec](https://github.com/Calmido/phone-number-lookup-api/blob/main/openapi.yaml).
 
