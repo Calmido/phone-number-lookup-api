@@ -4,7 +4,7 @@ Changes to the Calmido Phone Number Lookup API that you can see from the outside
 entry is also a [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases), tagged with
 its date, so that *Watch → Custom → Releases* tells you when the API changes.
 
-## 2026-12-09
+## Unreleased
 
 - The MCP endpoint without a key is capped at 50 distinct numbers per caller per day (the day ends at
   midnight in Amsterdam). A number already looked up that day does not count again. Past the cap the MCP tool
@@ -13,15 +13,6 @@ its date, so that *Watch → Custom → Releases* tells you when the API changes
   and a number with only those has `null`. Fixed in api-service 3.8.19.
 - For a number with reports but no verdict, `summary` says so ("This number was reported 218 times, without a
   verdict on the call yet.") instead of "218 people reported this number".
-
-## 2026-12-07
-
-- [API terms](terms/api-terms.md) version 1.1, in force on 14 December 2026. Art. 7.1 adds that everyone with access to the systems that see a looked-up number
-  has signed a confidentiality undertaking, and that you may check us once a year, and after a breach, by a
-  written questionnaire. Version 1.0 stays in [terms/api-terms-1.0.md](terms/api-terms-1.0.md).
-
-## Unreleased
-
 - `verdict` has an eighth value, `spoofed`: the number is a business's own, and scammers often show it while
   pretending to be that business (a bank, for example). Calmido sets it; it is not read from the reports,
   which are about the scammers. The API has returned it since 1 December 2026; the spec and README now
@@ -29,6 +20,12 @@ its date, so that *Watch → Custom → Releases* tells you when the API changes
 - A business that Calmido does not rate, such as our own test-call number, answers `business` with
   `report_count` 0: its reports are kept but not counted. Since api-service v3.8.18 (7 December 2026).
 - OpenAPI `info.version` 1.2.0.
+
+## 2026-12-07
+
+- [API terms](terms/api-terms.md) version 1.1, in force on 14 December 2026. Art. 7.1 adds that everyone with access to the systems that see a looked-up number
+  has signed a confidentiality undertaking, and that you may check us once a year, and after a breach, by a
+  written questionnaire. Version 1.0 stays in [terms/api-terms-1.0.md](terms/api-terms-1.0.md).
 
 ## 2026-11-29
 
