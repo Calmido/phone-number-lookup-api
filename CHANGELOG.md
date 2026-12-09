@@ -4,7 +4,7 @@ Changes to the Calmido Phone Number Lookup API that you can see from the outside
 entry is also a [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases), tagged with
 its date, so that *Watch → Custom → Releases* tells you when the API changes.
 
-## Unreleased
+## 2026-12-09
 
 - The MCP endpoint without a key is capped at 50 distinct numbers per caller per day (the day ends at
   midnight in Amsterdam). A number already looked up that day does not count again. Past the cap the MCP tool
