@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Calmido Phone Number Lookup API
-  version: 1.1.0
+  version: 1.2.0
   summary: Who is behind a phone number in the Netherlands, Belgium or Luxembourg.
   description: |
     The REST door to the same lookup the MCP endpoint answers: the verdict from user reports, the number of
@@ -233,11 +233,14 @@ components:
               type: [string, 'null']
         verdict:
           type: string
-          enum: [suspicious, safe, neutral, business, empty, restricted, unavailable]
+          enum: [suspicious, safe, neutral, business, spoofed, empty, restricted, unavailable]
           description: |
             A verdict summarises reports about calls from this number; numbers can be spoofed and
             reassigned, so it says nothing about whoever holds the number now. `empty` does not mean
-            the number is safe. `unavailable` never means "no reports".
+            the number is safe. `unavailable` never means "no reports". `spoofed` is not read from the
+            reports: Calmido sets it for a business, such as a bank, whose own number scammers often
+            show while pretending to be that business. The reports on that number are about the
+            scammers, and `business` names the real holder. Treat a value you do not know as `neutral`.
         report_count:
           type: integer
           minimum: 0

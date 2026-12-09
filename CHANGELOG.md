@@ -20,6 +20,14 @@ its date, so that *Watch → Custom → Releases* tells you when the API changes
   has signed a confidentiality undertaking, and that you may check us once a year, and after a breach, by a
   written questionnaire. Version 1.0 stays in [terms/api-terms-1.0.md](terms/api-terms-1.0.md).
 
+## Unreleased
+
+- `verdict` has an eighth value, `spoofed`: the number is a business's own, and scammers often show it while
+  pretending to be that business (a bank, for example). Calmido sets it; it is not read from the reports,
+  which are about the scammers. The API has returned it since 1 December 2026; the spec and README now
+  name it. Treat a verdict you do not know as `neutral`.
+- OpenAPI `info.version` 1.2.0.
+
 ## 2026-11-29
 
 - Every REST error carries a `message` next to its `error` code: a sentence for the developer, which may

@@ -66,7 +66,7 @@ class Business:
 
 @dataclass(frozen=True)
 class Lookup:
-    """One answer. ``verdict`` is one of suspicious, safe, neutral, business, empty, restricted, unavailable.
+    """One answer. ``verdict`` is one of suspicious, safe, neutral, business, spoofed, empty, restricted, unavailable.
 
     ``empty`` does not mean a number is safe, and ``unavailable`` never means "no reports". Wherever you show
     a verdict, name Calmido and link ``page_url`` (API terms, art. 5).
