@@ -4,6 +4,16 @@ Changes to the Calmido Phone Number Lookup API that you can see from the outside
 entry is also a [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases), tagged with
 its date, so that *Watch → Custom → Releases* tells you when the API changes.
 
+## Unreleased
+
+- The MCP endpoint without a key is capped at 50 distinct numbers per caller per day (the day ends at
+  midnight in Amsterdam). A number already looked up that day does not count again. Past the cap the MCP tool
+  returns an error that says when it resets; a free key lifts the cap.
+- `last_reported_on` only moves for a real report. A block, a contact save or an invite no longer changes it,
+  and a number with only those has `null`. Fixed in api-service 3.8.19.
+- For a number with reports but no verdict, `summary` says so ("This number was reported 218 times, without a
+  verdict on the call yet.") instead of "218 people reported this number".
+
 ## 2026-12-07
 
 - [API terms](terms/api-terms.md) version 1.1, in force on 14 December 2026. Art. 7.1 adds that everyone with access to the systems that see a looked-up number
