@@ -165,9 +165,11 @@ e-mail.
 
 The directory is built from community reports and public sources. Reports are counts and categories, never
 free text. A verdict is a statistical reading of reported calls, with the uncertainty that comes with it. It
-describes reports about calls from a telephone number. It is not a finding that the holder of the number
-committed an offence or acted unlawfully, and it is not proof of what any person did. It can be wrong, and
-numbers are spoofed and reassigned. The API is provided **as is**, without a warranty that
+describes reports about calls from a telephone number. The one exception is the verdict `spoofed`, which we set
+ourselves: it marks the own number of a business that scammers often pretend to be, such as a bank, and the
+reports on that number are about the scammers, not the business. A verdict is not a finding that the holder
+of the number committed an offence or acted unlawfully, and it is not proof of what any person did. It can be
+wrong, and numbers are spoofed and reassigned. The API is provided **as is**, without a warranty that
 the data is accurate, complete or fit for your purpose. Build that into your product: show it as a report,
 not a fact, and link to the evidence.
 
