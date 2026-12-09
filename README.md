@@ -154,7 +154,7 @@ ourselves. Treat a value you do not know as `neutral`.
 | `suspicious` | The reports place the number in an elevated or high threat band |
 | `safe` | Reported, and even the cautious end of the estimate stays below the warning line |
 | `neutral` | Reported, but not enough to say either way |
-| `business` | No reports, and the number belongs to a registered business |
+| `business` | No reports, and the number belongs to a registered business. Also for a business Calmido does not rate, such as our own test-call number: its reports are kept, but the answer counts none |
 | `spoofed` | The number is the business's own, and scammers often show it while pretending to be that business (a bank, for example). Set by Calmido, not read from the reports: those are about the scammers. The Calmido apps show it as **Attention**. Tell the user to call back on a number they look up themselves |
 | `empty` | No reports and no business. **This does not mean the number is safe** |
 | `restricted` | The identity was erased on request. Reports still count; no business name is returned |

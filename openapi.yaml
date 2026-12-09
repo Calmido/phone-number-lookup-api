@@ -240,7 +240,9 @@ components:
             the number is safe. `unavailable` never means "no reports". `spoofed` is not read from the
             reports: Calmido sets it for a business, such as a bank, whose own number scammers often
             show while pretending to be that business. The reports on that number are about the
-            scammers, and `business` names the real holder. Treat a value you do not know as `neutral`.
+            scammers, and `business` names the real holder. A business that Calmido does not rate, such
+            as our own test-call number, answers `business` with `report_count` 0: its reports are kept
+            but not counted. Treat a value you do not know as `neutral`.
         report_count:
           type: integer
           minimum: 0

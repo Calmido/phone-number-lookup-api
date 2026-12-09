@@ -26,6 +26,8 @@ its date, so that *Watch → Custom → Releases* tells you when the API changes
   pretending to be that business (a bank, for example). Calmido sets it; it is not read from the reports,
   which are about the scammers. The API has returned it since 1 December 2026; the spec and README now
   name it. Treat a verdict you do not know as `neutral`.
+- A business that Calmido does not rate, such as our own test-call number, answers `business` with
+  `report_count` 0: its reports are kept but not counted. Since api-service v3.8.18 (7 December 2026).
 - OpenAPI `info.version` 1.2.0.
 
 ## 2026-11-29
