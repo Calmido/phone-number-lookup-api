@@ -66,7 +66,7 @@ No account and no key. Then ask "Who called me from +31 20 123 4567?" or "Is 090
 | **Cursor** | Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project): `{ "mcpServers": { "calmido": { "url": "https://www.calmido.com/api/mcp" } } }` |
 | **Any other MCP client** | The same address, Streamable HTTP, no authentication; most clients take the `mcpServers` JSON shown for Cursor |
 
-The steps for Claude and ChatGPT, with what the connector stores (nothing about you), are on
+The steps for Claude and ChatGPT, with what we store (not what you look up), are on
 [calmido.com/nl-en/ai-assistants](https://www.calmido.com/nl-en/ai-assistants).
 Listed in the MCP Registry as `com.calmido/phone-number-lookup`.
 
@@ -192,7 +192,10 @@ The REST path carries the major version (`/developer/v1/`). Within v1, as articl
 
 ## Data and privacy
 
-- **What we store about you:** without a key, nothing. With a key: the Calmido account it belongs to,
+- **What we store about you:** without a key, no account and no lookup record. Your address stays in
+  memory for at most ten minutes after your last request, for rate limiting. For the daily limit, a
+  daily code made from it with a secret key stays in memory until midnight (Amsterdam). We treat that
+  code as personal data. With a key: the Calmido account it belongs to,
   your e-mail address, what you are building, your site if you gave one, your EEA declaration, which
   terms you accepted and when, your plan, and a hash of the key with its first characters (never the
   key itself). After you replace a key, the old key's hash is kept until the old key stops working.
