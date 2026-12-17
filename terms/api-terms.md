@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | 1.2 |
-| **In force** | 4 January 2027 |
+| **In force** | 21 December 2026 |
 
 ## 1. Who we are
 
