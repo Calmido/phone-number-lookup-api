@@ -126,9 +126,9 @@ class Calmido extends superfecta_base {
         if (preg_match('/^(31\d{9}|32\d{8,9}|352\d{6,9})$/', $n)) {
             return '+' . $n;
         }
-        // Luxembourgish numbers have no leading zero.
+        // Luxembourgish numbers have no leading zero. Sent with the country code: the API rejects one without it.
         if ($country === 'LU' && preg_match('/^[2-9]\d{5,8}$/', $n)) {
-            return $n;
+            return '+352' . $n;
         }
         return preg_match('/^0[1-9]\d{6,}$/', $n) ? $n : null;
     }

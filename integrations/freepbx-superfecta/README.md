@@ -81,7 +81,9 @@ call to voicemail is milder than hanging up.
 ## Status
 
 Checked with the code of Superfecta 17.0 and a stand-in for the API: the verdicts, the number formats, the
-cache, the source order and a timeout. **Not yet run on a live FreePBX or against the live API.**
+cache, the source order and a timeout. Run against the live API on 17 December 2026 (PHP 8.3, with a stand-in
+for Superfecta's base class): `suspicious`, `spoofed` and the other verdicts, NL/BE/LU numbers in every format,
+foreign numbers and extensions skipped, an invalid or missing key. **Not yet run on a live FreePBX.**
 If you try it, please [open an issue](https://github.com/Calmido/phone-number-lookup-api/issues) (without phone
 numbers) and say what version of FreePBX and Superfecta you have.
 
