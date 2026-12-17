@@ -79,10 +79,11 @@ Calmido page, using the `page_url` from the answer: it holds the evidence and th
 rewrite it, shorten it or route it through your own domain or a link shortener. Linking to another language
 version of the same page is fine. This applies with or without a key.
 
-**Displays that cannot show a link.** Some displays show only a short line of plain text, such as the caller
-ID on a desk phone. There, naming Calmido next to the verdict is enough. This applies only where the display
-itself cannot show a link. Tell the people who use that display that the label comes from Calmido, and that
-they can look up the number on calmido.com to see the evidence or dispute the verdict.
+**Displays that cannot show a link.** Sometimes the display, or the way the label reaches it, cannot carry the
+`page_url`, such as the caller ID name on a desk phone. There, naming Calmido next to the verdict is enough.
+This applies only to lookups with a key. Before people start using such a display, tell them, for example in
+your documentation or onboarding, that the label comes from Calmido and that they can look up the number on
+calmido.com to see the evidence or dispute the verdict.
 
 **Business names.** The `business` field carries a name and, for each source, its name, a link to the source
 record or, where the source has none, to its catalogue entry, and its licence where it has one (`sources[]`). You may show the business name to others only together
@@ -95,10 +96,11 @@ attribution OpenStreetMap's ODbL asks for. You may not present the name without 
   erased must leave your product within a day; the 24 hours is how it does.
 - **Do not build a history** from our answers: no archive of verdicts or report counts per number, no
   dataset of what you looked up.
-- **Call history.** A label that was shown with a call may stay in the ordinary call history of that phone or
-  phone system, as part of the record of that call, for as long as you keep that record. This is the only
-  exception to the 24 hours, the ban on a history and the 14 days below. Do not use the old label for a later
-  call: ask again. Do not collect, analyse or export labels from the call history.
+- **Call history.** A label that was shown with a call may stay in the record the phone or phone system keeps
+  of that call, for as long as you keep that record. This does not cover a list or store you build from our
+  answers. The label shows what was displayed at the time, not a current verdict: for a later call, ask again.
+  Do not use the call history to collect, analyse or export the labels as such. This is the only exception to
+  the 24 hours, the ban on a history and the 14 days below.
 - **When you stop using the API or your key is revoked**, delete everything you obtained through the API
   within 14 days, including caches, copies and exports, and confirm it in writing on request.
 
@@ -151,11 +153,12 @@ art. 26 where we actually decide together on the purposes and means of a specifi
 
 - Use it only for the permitted purposes in art. 5, and have your own lawful basis for doing so.
 - Tell your users in your own privacy notice that you use Calmido for caller information.
-- Keep the attribution link, or the name Calmido and the explanation where art. 5 allows no link: it is how a
-  person whose number you show finds out where the verdict comes from and how to object.
+- Keep the attribution link, or the name Calmido and the explanation where art. 5 allows no link: it is how
+  the person who sees a verdict can check where it comes from, see the evidence and dispute it.
 - **Pass objections on.** If someone asks you to correct or remove a verdict, or objects to it, refer them
   to Calmido (the link on the number page, or support@calmido.com). We handle it, free, and the 24-hour cache
-  carries the outcome to you.
+  carries the outcome to you. That cache does not reach a label in your call history (art. 6). If someone asks
+  you to remove it there, you handle that request yourself.
 - Secure what you hold, and tell us without delay if API data you hold is breached.
 
 **Where you are.** A key is only for customers established in the **European Economic Area** (the EU plus
