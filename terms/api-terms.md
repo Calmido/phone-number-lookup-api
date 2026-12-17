@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | 1.2 |
-| **In force** | Draft, not in force. Version [1.1](api-terms-1.1.md) applies |
+| **In force** | 4 January 2027 |
 
 ## 1. Who we are
 
