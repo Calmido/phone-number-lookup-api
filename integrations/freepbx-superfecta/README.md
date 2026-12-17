@@ -62,11 +62,19 @@ call to voicemail is milder than hanging up.
 - **Limits.** The free key allows 100 distinct numbers a day and 60 requests a minute. A repeat call from
   a number already looked up today does not count again. A busy PBX can reach the cap; the source then
   returns nothing until midnight UTC.
-- **Attribution.** The label names Calmido. The number's Calmido page (`page_url`) is written to
-  Superfecta's debug output next to the verdict; a handset cannot show a link.
+- **Attribution.** A caller ID name is a short string that cannot carry the number's Calmido page
+  (`page_url`), so naming Calmido in the label is enough (terms, art. 5). The module writes `page_url` to
+  Superfecta's debug output next to the verdict.
+- **Tell your users first.** Before the people who answer these phones start seeing the labels, tell them,
+  for example in your own documentation or onboarding, that the label comes from Calmido and that they can
+  look up the number on calmido.com to see the evidence or dispute the verdict (art. 5).
 - **Caching.** The terms allow keeping an answer for at most 24 hours. The module keeps its label out of
   `Superfecta_Cache`, which stores a name for 120 days by default. If you cache caller ID names anywhere else,
   keep that at 24 hours or less.
+- **Call history.** The label may stay in the record of that call: the CDR (`clid`) and the call list on the
+  handset, for as long as you keep them (art. 6). It shows what was displayed then; a later call asks again. Do
+  not collect, analyse or export the labels from the CDR as such. If someone asks you to remove a label from
+  your call history, you handle that yourself: our corrections do not reach it (art. 7).
 - **Your users.** Say in your own privacy notice that you use Calmido for caller information
   (terms, art. 7).
 
