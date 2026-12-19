@@ -27,7 +27,6 @@ For call-screening and caller-ID apps, CRMs and telephony tools, and AI assistan
   "verdict": "suspicious",
   "report_count": 40,
   "top_category": null,
-  "business": null,
   "page_url": "https://www.calmido.com/nl-en/directory/31183554004"
 }
 ```
@@ -125,7 +124,6 @@ not guessed.
   "report_count": 40,
   "last_reported_on": 1789169400000,
   "top_category": null,
-  "business": null,
   "restricted": false,
   "page_url": "https://www.calmido.com/nl-en/directory/31183554004",
   "summary": "This number has been reported 40×. Based on user reports about the calls; numbers can be spoofed or reassigned, and no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31183554004"
