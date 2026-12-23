@@ -81,6 +81,8 @@ today's count, and you replace or delete it. The number goes in the body, never 
 not end up in access logs. Call the endpoint from your server: the key must stay secret, and browsers
 on other sites get no CORS headers.
 
+On FreePBX / Asterisk, the [Caller ID Superfecta source](integrations/freepbx-superfecta/) labels suspicious callers.
+
 ```sh
 curl -s https://api.calmido.com/developer/v1/lookup \
   -H "x-api-key: $CALMIDO_API_KEY" \

@@ -1,0 +1,156 @@
+<?php
+/**
+ * Superfecta Source: Calmido
+ * https://www.calmido.com/nl-en/developers
+ *
+ * Asks the Calmido phone number lookup API whether a Dutch (+31), Belgian (+32) or Luxembourgish (+352)
+ * number is reported as spam. For a suspicious number it marks the call as spam and returns a label that
+ * names Calmido. For a spoofed number (a business's own number that scammers often show) it returns a label
+ * only. For any other verdict it returns nothing, so the next source gets its turn. It never returns a
+ * business name: the API terms (art. 5) allow one only together with its source information, which a caller
+ * ID string cannot carry.
+ *
+ * Needs a free key (X-API-Key). One number per call; the free key allows 100 distinct numbers a day.
+ * MIT licence, like the rest of this repository. The data the API returns is governed by the API terms.
+ */
+
+class Calmido extends superfecta_base {
+
+    public $description, $source_param;
+    public $version_requirement = "2.11";
+
+    const ENDPOINT = 'https://api.calmido.com/developer/v1/lookup';
+    /** Seconds. Superfecta does not pass the scheme's own curl timeout on to a source. */
+    const TIMEOUT = 3;
+
+    public function __construct() {
+        $this->description = "https://www.calmido.com/ - " . _("Community reports for Dutch, Belgian and Luxembourgish numbers. Marks spam; needs a free key from calmido.com/nl-en/developers.");
+        $this->source_param = array(
+            'Calmido_Key' => array(
+                'description' => _('Your Calmido API key (starts with cal_). Keep it on this server.'),
+                'type'        => 'text',
+                'default'     => ''
+            ),
+            'Default_Country' => array(
+                'description' => _('Country for a number in national format (NL, BE or LU). Numbers with a country code ignore it.'),
+                'type'        => 'text',
+                'default'     => 'NL'
+            ),
+            'Spam_Label' => array(
+                'description' => _('Caller ID text for a suspicious number. Keep "Calmido" in it: the API terms ask you to name the source.'),
+                'type'        => 'text',
+                'default'     => 'Suspicious (Calmido)'
+            ),
+            'Spoofed_Label' => array(
+                'description' => _('Caller ID text for a business number that scammers often show, such as a bank\'s. Not marked as spam. Keep "Calmido" in it.'),
+                'type'        => 'text',
+                'default'     => 'Attention (Calmido)'
+            ),
+        );
+    }
+
+    /**
+     * @param string $thenumber The number as the trunk gave it
+     * @param array  $run_param Superfecta settings of this source
+     * @return string|null      The label for a suspicious or spoofed number, else null
+     */
+    function get_caller_id($thenumber, $run_param = array()) {
+        $key = isset($run_param['Calmido_Key']) ? trim($run_param['Calmido_Key']) : '';
+        if ($key === '') {
+            $this->DebugPrint(_('No Calmido API key set'));
+            return null;
+        }
+
+        $country = $this->country($run_param);
+        $number = $this->covered($thenumber, $country);
+        if ($number === null) {
+            $this->DebugPrint(_('Not a Dutch, Belgian or Luxembourgish number, not asking Calmido'));
+            return null;
+        }
+
+        $body = array('number' => $number, 'language' => 'en');
+        if ($number[0] !== '+') {
+            $body['country'] = $country;
+        }
+
+        list($status, $answer) = $this->post(json_encode($body), $key);
+        if ($status !== 200 || !is_array($answer)) {
+            // 400 invalid_number, 401 invalid_key, 429 rate_limited: nothing to say, and a call must not wait for it.
+            $this->DebugPrint(_('Calmido answered') . ' ' . $status . (isset($answer['error']) ? ' ' . $answer['error'] : ''));
+            return null;
+        }
+
+        $verdict = isset($answer['verdict']) ? $answer['verdict'] : '';
+        $this->DebugPrint(_('Calmido verdict') . ': ' . $verdict . (isset($answer['page_url']) ? ' ' . $answer['page_url'] : ''));
+        if ($verdict === 'suspicious') {
+            $this->setSpam(true);
+            // One source, one point. The report count would pass the spam interceptor's threshold (default 3) at once.
+            $this->set_SpamCount(1);
+            return $this->label($run_param, 'Spam_Label');
+        }
+        if ($verdict === 'spoofed') {
+            return $this->label($run_param, 'Spoofed_Label');
+        }
+        return null;
+    }
+
+    /**
+     * The label from the settings, or its default. Reported as already cached, so that Superfecta_Cache does not
+     * store it: it keeps a name for 120 days by default, and the API terms (art. 6) allow 24 hours.
+     */
+    private function label($run_param, $setting) {
+        $this->set_CacheFound(true);
+        $label = isset($run_param[$setting]) ? trim($run_param[$setting]) : '';
+        return $label !== '' ? $label : $this->source_param[$setting]['default'];
+    }
+
+    /** The country of a number in national format: NL, BE or LU, and NL for anything else. */
+    private function country($run_param) {
+        $country = isset($run_param['Default_Country']) ? strtoupper(trim($run_param['Default_Country'])) : '';
+        return in_array($country, array('NL', 'BE', 'LU'), true) ? $country : 'NL';
+    }
+
+    /**
+     * The number in a form the API takes, or null when it cannot be Dutch, Belgian or Luxembourgish. Saves a
+     * request, and a slice of the 60 a minute, for every foreign call, and keeps internal extensions here.
+     */
+    private function covered($thenumber, $country) {
+        $n = preg_replace('/[^0-9+]/', '', (string)$thenumber);
+        if (strpos($n, '00') === 0) {
+            $n = '+' . substr($n, 2);
+        }
+        if (strpos($n, '+') === 0) {
+            return preg_match('/^\+(31|32|352)\d+$/', $n) ? $n : null;
+        }
+        // A country code without + or 00: only at full length, because Luxembourgish numbers can start with 31 or 32.
+        if (preg_match('/^(31\d{9}|32\d{8,9}|352\d{6,9})$/', $n)) {
+            return '+' . $n;
+        }
+        // Luxembourgish numbers have no leading zero. Sent with the country code: the API rejects one without it.
+        if ($country === 'LU' && preg_match('/^[2-9]\d{5,8}$/', $n)) {
+            return '+352' . $n;
+        }
+        return preg_match('/^0[1-9]\d{6,}$/', $n) ? $n : null;
+    }
+
+    /** One POST to the endpoint. The number goes in the body, never in the URL. Returns [HTTP status, decoded body]. */
+    private function post($json, $key) {
+        $curl = curl_init($this->endpoint());
+        curl_setopt_array($curl, array(
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => $json,
+            CURLOPT_HTTPHEADER     => array('Content-Type: application/json', 'X-API-Key: ' . $key),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => self::TIMEOUT,
+            CURLOPT_TIMEOUT        => self::TIMEOUT,
+        ));
+        $raw    = curl_exec($curl);
+        $status = (int)curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        curl_close($curl);
+        return array($status, $raw === false ? null : json_decode($raw, true));
+    }
+
+    protected function endpoint() {
+        return self::ENDPOINT;
+    }
+}
