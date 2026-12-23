@@ -4,6 +4,14 @@ Changes to the Calmido Phone Number Lookup API that you can see from the outside
 entry is also a [GitHub release](https://github.com/Calmido/phone-number-lookup-api/releases), tagged with
 its date, so that *Watch → Custom → Releases* tells you when the API changes.
 
+## 2026-12-21
+
+- [API terms](terms/api-terms.md) version 1.2, in force on 21 December 2026. Art. 5 adds an exception for lookups with a key:
+  where a display cannot carry the `page_url`, such as the caller ID name on a desk phone, naming Calmido is enough, if you
+  explain beforehand where the label comes from. Art. 6 adds that a label shown with a call may stay in the record the phone
+  system keeps of that call. Art. 7.2 adds that you handle a request to remove a label from your own call history yourself.
+  Version 1.1 stays in [terms/api-terms-1.1.md](terms/api-terms-1.1.md).
+
 ## 2026-12-10
 
 - The MCP endpoint without a key is capped at 50 distinct numbers per caller per day (the day ends at
