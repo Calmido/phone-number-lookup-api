@@ -103,7 +103,7 @@ Examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py),
 |---|---|---|
 | `number` | yes | International (`+31 20 123 4567`, `0031…`, `31201234567`) or national (`020 123 4567`). Spaces, dashes and brackets are ignored |
 | `country` | no | ISO 3166-1 alpha-2 (`NL`, `BE`, `LU`, either case) for a national number. Tried first; without it, or if the number is not valid there, NL, then BE, then LU are tried |
-| `language` | no | `nl`, `en` or `fr`: the language of `summary` and of the page at `page_url`. Default `en` |
+| `language` | no | `nl`, `en` or `fr`: the language of `summary`, `top_category` and the page at `page_url`. Default `en` |
 
 The number must be valid and dialable. An unallocated range is refused with an error that says so,
 not guessed.
@@ -135,9 +135,9 @@ not guessed.
 | `verdict` | One of the eight values below |
 | `report_count` | Reports on the number |
 | `last_reported_on` | When the newest report was made, in milliseconds since the Unix epoch (UTC), or `null` when there are none; format it yourself. Most reports are months old: weigh a verdict by its age as well as by its count |
-| `top_category` | The most reported category, in the requested language, or `null`: telemarketing, robocall, recruitment, phishing, spoofing, harassment, callback fraud, scam or silent call |
+| `top_category` | The most reported category, in the requested language, or `null`: one of the [ten values below](#categories) |
 | `business` | `null`, or `{ "name", "sources": [{ "name", "url", "licence", "licence_url" }] }`: the registered business and where its name comes from |
-| `restricted` | `true` when the identity behind the number was erased on request |
+| `restricted` | `true` when the identity behind the number was erased on request; `verdict` is then always `restricted` |
 | `page_url` | The number's page, with the reports, their dates and the way to dispute them |
 | `summary` | One sentence you may quote, with a link to `page_url` |
 
@@ -157,6 +157,26 @@ ourselves. Treat a value you do not know as `neutral`.
 | `empty` | No reports and no business. **This does not mean the number is safe** |
 | `restricted` | The identity was erased on request. Reports still count; no business name is returned |
 | `unavailable` | The directory could not be read just now. Ask again later; this never means "no reports" |
+
+### Categories
+
+`top_category` is `null` or one of these, spelled exactly so:
+
+| `en` | `nl` | `fr` |
+|---|---|---|
+| `Telemarketing` | `Telemarketing` | `Démarchage téléphonique` |
+| `Robocall` | `Robottelefoontje` | `Appel automatisé` |
+| `Recruitment` | `Werving` | `Recrutement` |
+| `Phishing` | `Phishing` | `Hameçonnage` |
+| `Spoofing` | `Spoofing` | `Usurpation de numéro` |
+| `Harassment` | `Intimidatie` | `Harcèlement` |
+| `Callback fraud` | `Terugbelfraude` | `Fraude au rappel` |
+| `Scam` | `Oplichting` | `Arnaque` |
+| `Silent call` | `Stil gesprek` | `Appel silencieux` |
+| `Keeps calling` | `Blijft bellen` | `Rappelle sans cesse` |
+
+Base a warning on `verdict`, not on `top_category`: many `suspicious` numbers have no category. The wording can
+change, so treat a value you do not know as `null`.
 
 ## How the data may be used
 
