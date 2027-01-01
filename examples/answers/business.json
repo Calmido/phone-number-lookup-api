@@ -1,0 +1,26 @@
+{
+  "number": {
+    "e164": "+31990000000",
+    "national": "099 000 0000",
+    "international": "+31 99 000 0000",
+    "country": "NL"
+  },
+  "verdict": "business",
+  "report_count": 0,
+  "last_reported_on": null,
+  "top_category": null,
+  "business": {
+    "name": "Example Bakery",
+    "sources": [
+      {
+        "name": "Overture Maps",
+        "url": null,
+        "licence": "CDLA-Permissive-2.0",
+        "licence_url": "https://cdla.dev/permissive-2-0/"
+      }
+    ]
+  },
+  "restricted": false,
+  "page_url": "https://www.calmido.com/nl-en/directory/31990000000",
+  "summary": "099 000 0000 is listed as Example Bakery, a business. Based on user reports about the calls; numbers can be spoofed or reassigned, and no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31990000000"
+}
