@@ -1,0 +1,16 @@
+{
+  "number": {
+    "e164": "+31990000000",
+    "national": "099 000 0000",
+    "international": "+31 99 000 0000",
+    "country": "NL"
+  },
+  "verdict": "neutral",
+  "report_count": 1,
+  "last_reported_on": 1796126400000,
+  "top_category": "Silent call",
+  "business": null,
+  "restricted": false,
+  "page_url": "https://www.calmido.com/nl-en/directory/31990000000",
+  "summary": "One person reported this number as silent call. Based on user reports about the calls; numbers can be spoofed or reassigned, and no reports does not mean a number is safe. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31990000000"
+}

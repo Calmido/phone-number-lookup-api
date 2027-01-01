@@ -1,0 +1,16 @@
+{
+  "number": {
+    "e164": "+31990000000",
+    "national": "099 000 0000",
+    "international": "+31 99 000 0000",
+    "country": "NL"
+  },
+  "verdict": "unavailable",
+  "report_count": 0,
+  "last_reported_on": null,
+  "top_category": null,
+  "business": null,
+  "restricted": false,
+  "page_url": "https://www.calmido.com/nl-en/directory/31990000000",
+  "summary": "We couldn't load the details for 099 000 0000 right now. Please try again in a moment. The reports themselves, their dates and the full picture are at https://www.calmido.com/nl-en/directory/31990000000"
+}

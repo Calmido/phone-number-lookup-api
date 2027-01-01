@@ -96,6 +96,8 @@ over 1 KiB), `rate_limited` (429, with `Retry-After`). Today's count:
 Python: `pip install calmido` ([PyPI](https://pypi.org/project/calmido/), [docs](clients/python/README.md)).
 Examples in [curl](examples/rest-lookup.sh), [Python](examples/rest-lookup.py),
 [Node.js](examples/rest-lookup.mjs), [Go](examples/rest-lookup.go) and [PHP](examples/rest-lookup.php).
+To test your handling of every verdict without calling the API, use the made-up
+[example answers](examples/answers/).
 
 ## Input
 
